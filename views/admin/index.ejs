@@ -1,0 +1,124 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <title>Danh sách sản phẩm</title>
+  <style>
+    body {
+      font-family: Arial, sans-serif;
+      background-color: #f7f7f7;
+      padding: 30px;
+    }
+
+    h1 {
+      text-align: center;
+      color: #333;
+      margin-bottom: 20px;
+    }
+
+    .add-button {
+      display: inline-block;
+      margin-bottom: 15px;
+      padding: 10px 20px;
+      background-color: #28a745;
+      color: #fff;
+      text-decoration: none;
+      border-radius: 5px;
+      transition: background 0.3s;
+    }
+
+    .add-button:hover {
+      background-color: #1e7e34;
+    }
+
+    table {
+      width: 100%;
+      border-collapse: collapse;
+      background-color: #fff;
+      box-shadow: 0 4px 12px rgba(0,0,0,0.1);
+      border-radius: 8px;
+      overflow: hidden;
+    }
+
+    table th, table td {
+      padding: 12px 15px;
+      text-align: left;
+      border-bottom: 1px solid #ddd;
+      vertical-align: middle;
+    }
+
+    table th {
+      background-color: #007bff;
+      color: #fff;
+    }
+
+    table tr:hover {
+      background-color: #f1f1f1;
+    }
+
+    .image-preview {
+      width: 80px;
+      height: 80px;
+      object-fit: cover;
+      border-radius: 5px;
+      border: 1px solid #ccc;
+    }
+
+    .action-buttons a {
+      display: inline-block;
+      margin-right: 5px;
+      padding: 5px 10px;
+      color: #fff;
+      text-decoration: none;
+      border-radius: 3px;
+      font-size: 14px;
+    }
+
+    .edit-btn { background-color: #ffc107; }
+    .edit-btn:hover { background-color: #e0a800; }
+
+    .delete-btn { background-color: #dc3545; }
+    .delete-btn:hover { background-color: #c82333; }
+  </style>
+</head>
+<body>
+  <h1>Danh sách sản phẩm</h1>
+
+  <!-- Nút thêm sản phẩm -->
+  <a href="/admin/products/add" class="add-button">+ Thêm sản phẩm mới</a>
+
+  <table>
+    <thead>
+      <tr>
+        <th>#</th>
+        <th>Tên sản phẩm</th>
+        <th>Giá</th>
+        <th>Mô tả</th>
+        <th>Hình ảnh</th>
+        <th>Hành động</th>
+      </tr>
+    </thead>
+    <tbody>
+      <% products.forEach((product, index) => { %>
+        <tr>
+          <td><%= index + 1 %></td>
+          <td><%= product.name %></td>
+          <td><%= product.price.toLocaleString() %> đ</td>
+          <td><%= product.description %></td>
+          <td>
+            <% if(product.image){ %>
+              <img src="<%= product.image %>" alt="Ảnh sản phẩm" class="image-preview">
+            <% } else { %>
+              N/A
+            <% } %>
+          </td>
+          <td class="action-buttons">
+            <a href="/admin/products/edit/<%= product._id %>" class="edit-btn">Sửa</a>
+            <a href="/admin/products/delete/<%= product._id %>" class="delete-btn" onclick="return confirm('Bạn có chắc muốn xóa?')">Xóa</a>
+          </td>
+        </tr>
+      <% }) %>
+    </tbody>
+  </table>
+</body>
+</html>

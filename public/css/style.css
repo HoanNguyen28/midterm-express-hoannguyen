@@ -1,0 +1,178 @@
+/* ===== HEADER ===== */
+header {
+    background-color: #ffe6e6;
+    box-shadow: 0 2px 5px rgba(0,0,0,0.1);
+}
+
+.navbar {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    padding: 10px 20px;
+    max-width: 1200px;
+    margin: 0 auto;
+    position: relative;
+}
+  .container{
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    }
+
+.nav-links a {
+  margin-right: 15px;
+  text-decoration: none;
+  color: #333;
+}
+
+
+.navbar-actions {
+  gap: 20px;
+  display: flex;
+   list-style: none;
+    text-decoration: none;
+    color: #fff;
+    padding: 8px 15px;
+    border-radius: 5px;
+    transition: 0.3s;
+}
+.navbar-actions a {
+   list-style: none;
+    text-decoration: none;
+    color: #fff;
+    background-color: #ff4d4d;
+    padding: 8px 15px;
+    border-radius: 5px;
+    transition: 0.3s;
+}
+.navbar-actions a:hover {
+    background-color: #e60000;
+}
+
+
+.logo img {
+    height: 100px;
+    border-radius: 70%;
+    display: block;
+}
+
+.nav-links {
+    list-style: none;
+    display: flex;
+    gap: 20px;
+}
+.nav-links ul {
+  display: flex;
+  list-style: none;
+  margin: 0;
+  padding: 0;
+}
+
+.nav-links li a {
+    text-decoration: none;
+    color: #333;
+    font-weight: 500;
+    transition: 0.3s;
+}
+
+.nav-links li a:hover {
+    color: #ff4d4d;
+}
+
+
+
+
+/* ===== RESPONSIVE ===== */
+.burger {
+    display: none;
+    cursor: pointer;
+    flex-direction: column;
+    gap: 5px;
+}
+
+.burger div {
+    width: 25px;
+    height: 3px;
+    background-color: #333;
+}
+
+/* Mobile */
+@media screen and (max-width: 768px) {
+    .nav-links {
+        display: none;
+        position: absolute;
+        top: 70px;
+        right: 0;
+        background-color: #ffe6e6;
+        flex-direction: column;
+        width: 100%;
+        text-align: center;
+        padding: 10px 0;
+    }
+
+    .nav-links.active {
+        display: flex;
+    }
+
+    .burger {
+        display: flex;
+    }
+}
+
+/* ===== Footer ===== */
+/* footer.css */
+.footer {
+  background-color: #333;
+  color: #fff;
+  padding: 40px 20px 20px;
+  font-family: 'Arial', sans-serif;
+}
+
+.footer a {
+  color: #ffcc00;
+  text-decoration: none;
+}
+
+.footer a:hover {
+  text-decoration: underline;
+}
+
+.footer-container {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: space-between;
+  max-width: 1200px;
+  margin: 0 auto;
+}
+
+.footer-column {
+  flex: 1 1 250px;
+  margin: 10px;
+}
+
+.footer-column h4 {
+  margin-bottom: 15px;
+  font-size: 18px;
+  color: #ffcc00;
+}
+
+.footer-bottom {
+  text-align: center;
+  margin-top: 20px;
+  font-size: 14px;
+  color: #aaa;
+}
+
+/* Responsive */
+@media (max-width: 768px) {
+  .footer-container {
+    flex-direction: column;
+    align-items: center;
+  }
+
+  .footer-column {
+    text-align: center;
+  }
+}
+
+
